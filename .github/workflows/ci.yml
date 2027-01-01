@@ -35,7 +35,7 @@ jobs:
           go install github.com/sqlc-dev/sqlc/cmd/sqlc@v1.29.0
           sqlc generate
           test -z "$(git status --porcelain -- internal/store/dbgen)" || (git status --short -- internal/store/dbgen; echo "run make sqlc and commit the result"; exit 1)
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@v10
         with:
           version: v2.15.0
           args: --timeout=5m
